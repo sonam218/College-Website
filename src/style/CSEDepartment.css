@@ -1,0 +1,46 @@
+.cse-department {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f4f7fb;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.cse-department h2 {
+  color: #003366;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.cse-department h3 {
+  color: #004080;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+.cse-department p {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.cse-department ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.cse-department li {
+  margin-bottom: 6px;
+}
+
+.cse-department a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.cse-department a:hover {
+  text-decoration: underline;
+}
