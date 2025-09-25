@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../style/Contact.css'
 
 const Contact = () => {
+    const baseUrl = "http://127.0.0.1:8000/api/";
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -14,15 +15,36 @@ const Contact = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async(e) => {
         e.preventDefault();
 
         // Simulate form submission
         console.log('Submitted:', formData);
         setSubmitted(true);
+        try {
+            const response = await fetch(`${baseUrl}contact/create/`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
+            if (response.ok) {
+                const data = await response.json();
+                console.log("Success:", data);
+                alert("Message sent successfully!");
 
-        // Reset form
-        setFormData({ name: '', email: '', message: '' });
+            // Reset form
+            setFormData({ name: '', email: '', message: '' });
+
+            } else {
+                console.error("Error submitting form", response.statusText);
+                alert("Error submitting form");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error submitting form");
+        }
     };
 
     return (
